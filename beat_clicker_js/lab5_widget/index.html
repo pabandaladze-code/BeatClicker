@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР5 - Ритм Автомат</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="game" width="800" height="600"></canvas>
+        <div class="hud">
+            <h2>Счёт: <span id="score">0</span></h2>
+            <h3>Комбо: <span id="combo">0</span></h3>
+            <h3>Точность: <span id="accuracy">100%</span></h3>
+            <h3>Статус: <span id="state">IDLE</span></h3>
+
+            <div class="scenarios">
+                <button data-scenario="spawnNote">Добавить ноту (Сценарий)</button>
+                <button data-scenario="resetGame">Рестарт (Сценарий)</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/widget.js"></script>
+</body>
+</html>

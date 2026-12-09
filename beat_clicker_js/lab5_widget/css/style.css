@@ -1,0 +1,37 @@
+body {
+    background - color: #121212;
+    color: #fff;
+    font - family: Arial, sans - serif;
+    display: flex;
+    justify - content: center;
+    margin: 0;
+    padding: 20px;
+}
+.game - container {
+    display: flex;
+    gap: 20px;
+}
+canvas {
+    border: 2px solid #444;
+    background - color: #1a1a1a;
+}
+.hud {
+    background: #222;
+    padding: 20px;
+    border - radius: 8px;
+    width: 250px;
+}
+.scenarios button {
+    display: block;
+    width: 100 %;
+    margin - top: 10px;
+    padding: 10px;
+    background: #ff0055;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border - radius: 4px;
+}
+.scenarios button:hover {
+    background: #ff3377;
+}
