@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Инвентарь</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="site-shell">
+        <!-- Шапка -->
+        <header>
+            <h1>Инвентарь</h1>
+            <a href="../index.html" style="color: white; text-decoration: none;">← Назад в игру</a>
+        </header>
+
+        <!-- Основной контент (форма, фильтр, таблица) -->
+        <main style="display: block; padding: 20px; overflow-y: auto;">
+            <h2>Добавить трек</h2>
+
+            <!-- Форма добавления -->
+            <form id="trackForm" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; max-width: 400px;">
+                <div>
+                    <input type="text" id="name" placeholder="Название" required style="width: 100%;">
+                    <span class="error" id="error-name" style="color: red; font-size: 12px;"></span>
+                </div>
+                <div>
+                    <input type="number" id="bpm" placeholder="BPM" required style="width: 100%;">
+                    <span class="error" id="error-bpm" style="color: red; font-size: 12px;"></span>
+                </div>
+                <div>
+                    <input type="number" id="notesCount" placeholder="Кол-во нот" required style="width: 100%;">
+                    <span class="error" id="error-notesCount" style="color: red; font-size: 12px;"></span>
+                </div>
+                <button type="submit">Добавить</button>
+            </form>
+
+            <!-- Фильтр -->
+            <div style="margin-bottom: 20px;">
+                <label>Фильтр по BPM: <output id="filterVal">500</output></label>
+                <input type="range" id="filterBpm" min="1" max="500" value="500">
+            </div>
+
+            <!-- Таблица -->
+            <table id="tracksTable">
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>BPM</th>
+                        <th>Нот</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+
+    <!-- Подключаем логику из ЛР6 -->
+    <script type="module" src="../../lab6_crud/js/crud.js"></script>
+</body>
+</html>

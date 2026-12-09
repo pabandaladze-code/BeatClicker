@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Clicker - Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="site-shell">
+        <header>
+            <h1>Beat Clicker</h1>
+            <button class="burger" id="burger">☰</button>
+        </header>
+
+        <!-- Навигация для ПК -->
+        <nav>
+            <a href="index.html">Главная (Игра)</a>
+            <a href="pages/inventory.html">Инвентарь</a>
+        </nav>
+
+        <!-- Выпадающее меню для мобилки -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Главная (Игра)</a>
+            <a href="pages/inventory.html">Инвентарь</a>
+        </div>
+
+        <main>
+            <!-- HUD -->
+            <div class="hud-panel">
+                <div>Очки: <span id="hud-score">0</span></div>
+                <div>Точность: <span id="hud-acc">100%</span></div>
+                <div class="meter-bg">
+                    <div class="meter-fill" id="meter-fill"></div>
+                </div>
+            </div>
+
+            <!-- Игра -->
+            <canvas id="game" width="800" height="600"></canvas>
+        </main>
+
+        <!-- Хотбар с треками -->
+        <div class="hotbar" id="hotbar">
+            <!-- Карточки будут добавляться через JS -->
+            <div style="color: #777;">Нет треков. Добавьте их в Инвентаре.</div>
+        </div>
+    </div>
+
+    <!-- Подключаем модули -->
+    <script type="module" src="js/site.js"></script>
+    <script type="module" src="js/widget-integration.js"></script>
+    <script type="module" src="js/hotbar.js"></script>
+</body>
+</html>

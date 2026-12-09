@@ -123,15 +123,15 @@ class GameWidget {
     }
 
     updateHUD() {
-        document.getElementById('score').textContent = this.engine.score || 0;
-        document.getElementById('combo').textContent = this.engine.combo || 0;
+        // document.getElementById('score').textContent = this.engine.score || 0;
+        // document.getElementById('combo').textContent = this.engine.combo || 0;
 
-        let hits = this.engine.hits || 0;
-        let misses = this.engine.misses || 0;
-        let total = hits + misses;
-        let acc = total === 0 ? 100 : Math.round((hits / total) * 100);
-        document.getElementById('accuracy').textContent = acc + '%';
-        document.getElementById('state').textContent = this.engine.state || 'PLAYING';
+        // let hits = this.engine.hits || 0;
+        // let misses = this.engine.misses || 0;
+        // let total = hits + misses;
+        // let acc = total === 0 ? 100 : Math.round((hits / total) * 100);
+        // document.getElementById('accuracy').textContent = acc + '%';
+        // document.getElementById('state').textContent = this.engine.state || 'PLAYING';
     }
 
     render() {
@@ -195,4 +195,5 @@ class GameWidget {
 
 }
 
-new GameWidget();
+// Экспортируем класс, чтобы его можно было использовать на сайте
+export { GameWidget };
