@@ -1,0 +1,96 @@
+body {
+	background-color: #1e1e1e;
+	color: #fff;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	padding: 20px;
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+h1, h2 {
+	color: #ff0055;
+}
+
+section {
+	margin-bottom: 30px;
+	background: #2a2a2a;
+	padding: 15px;
+	border-radius: 8px;
+}
+
+.form-group {
+	margin-bottom: 10px;
+	display: flex;
+	flex-direction: column;
+}
+
+input[type="text"], input[type="number"] {
+	padding: 8px;
+	margin-top: 5px;
+	border-radius: 4px;
+	border: 1px solid #444;
+	background: #333;
+	color: #fff;
+}
+
+button {
+	background: #ff0055;
+	color: white;
+	border: none;
+	padding: 10px 15px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: bold;
+}
+
+	button:hover {
+		background: #ff3377;
+	}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 10px;
+}
+
+th, td {
+	padding: 12px;
+	border-bottom: 1px solid #444;
+	text-align: left;
+}
+
+th {
+	background: #333;
+}
+
+.error {
+	color: #ff5555;
+	font-size: 0.9em;
+	height: 1em;
+}
+
+.btn-edit {
+	background: #00aaff;
+	margin-right: 5px;
+	padding: 5px 10px;
+	font-size: 14px;
+}
+
+.btn-delete {
+	background: #ff0000;
+	padding: 5px 10px;
+	font-size: 14px;
+}
+
+.btn-save {
+	background: #00cc66;
+	margin-right: 5px;
+	padding: 5px 10px;
+	font-size: 14px;
+}
+
+.btn-cancel {
+	background: #888;
+	padding: 5px 10px;
+	font-size: 14px;
+}

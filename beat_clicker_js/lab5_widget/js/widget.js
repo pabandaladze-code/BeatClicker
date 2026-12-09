@@ -31,7 +31,7 @@ class GameWidget {
         window.addEventListener('keydown', (e) => {
             if (e.code === 'Space') {
                 e.preventDefault();
-                if (this.engine.state === "GAME_OVER" || this.engine.state === "WIN") {
+                if (this.engine.state === "GAME_OVER" || this.engine.state == "WIN") {
                     this.scenarios.resetGame();
                 }
             }

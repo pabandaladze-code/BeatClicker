@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Beat Clicker - Админ-панель (ЛР6)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Управление треками (Beat Clicker)</h1>
+
+    <!-- Форма добавления (Create) -->
+    <section class="form-section">
+        <h2>Добавить новый трек</h2>
+        <form id="trackForm">
+            <div class="form-group">
+                <label>Название трека:</label>
+                <input type="text" id="name" required>
+                <span class="error" id="error-name"></span>
+            </div>
+            <div class="form-group">
+                <label>BPM (скорость):</label>
+                <input type="number" id="bpm" min="1" max="500" step="1" required>
+                <span class="error" id="error-bpm"></span>
+            </div>
+            <div class="form-group">
+                <label>Количество нот:</label>
+                <input type="number" id="notesCount" min="0" step="1" required>
+                <span class="error" id="error-notesCount"></span>
+            </div>
+            <button type="submit">Добавить трек</button>
+        </form>
+    </section>
+
+    <!-- Фильтр (Read) -->
+    <section class="filter-section">
+        <label>Фильтр по BPM (макс): <output id="filterVal">500</output></label>
+        <input type="range" id="filterBpm" min="1" max="500" value="500">
+    </section>
+
+    <!-- Таблица (Read, Update, Delete) -->
+    <table id="tracksTable">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>BPM</th>
+                <th>Нот</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script type="module" src="js/crud.js"></script>
+</body>
+</html>

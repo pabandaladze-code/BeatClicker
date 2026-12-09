@@ -119,7 +119,7 @@ export class BeatEngine {
                     this.hits++;
                     this.maxCombo = Math.max(this.maxCombo, this.combo);
 
-                    // --- ДОБАВЛЯЕМ УСЛОВИЕ ПОБЕДЫ ---
+                    // ДОБАВЛЯЕМ УСЛОВИЕ ПОБЕДЫ
                     if (this.score >= 3000) {
                         this.state = "WIN";
                         console.log("Победа! Вы набрали 3000 очков.");
