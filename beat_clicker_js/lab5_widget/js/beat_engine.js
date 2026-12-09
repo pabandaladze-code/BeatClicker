@@ -30,13 +30,15 @@ export class BeatEngine {
     update(dt) {
         if (this.state !== STATE.PLAYING) return;
         this.clock += dt;
-        while (this.nextNoteIndex < this.notes.length) {
-            const n = this.notes[this.nextNoteIndex];
-            if (this.clock - n.time > this._limitWindow()) {
-                this._registerMiss();
-                this.nextNoteIndex++;
-            } else break;
-        }
+
+        // Логика ядра: проверяем, не просрочились ли ноты
+        // while (this.nextNoteIndex < this.notes.length) {
+        //     const n = this.notes[this.nextNoteIndex];
+        //     if (this.clock - n.time > this._limitWindow()) {
+        //         this._registerMiss();
+        //         this.nextNoteIndex++;
+        //     } else break;
+        // }
     }
 
     _limitWindow() { return beatInterval(this.bpm) * 0.15; }
@@ -73,6 +75,12 @@ export class BeatEngine {
     _registerMiss() {
         this.combo = 0;
         this.misses++;
+
+        // Если промахов 10 — игра заканчивается
+        if (this.misses >= 10) {
+            this.state = "GAME_OVER";
+            console.log("Игра окончена! Слишком много промахов.");
+        }
     }
 
     isFinished() {
@@ -97,23 +105,64 @@ export class BeatEngine {
 
     //  ЛР 5
     handleClick(x, y) {
+        if (this.state !== STATE.PLAYING) return;
+
+        // Ищем ближайшую активную ноту, по которой кликнули
         for (let i = 0; i < this.notes.length; i++) {
             const note = this.notes[i];
-            if (note.status !== 'hit' && note.status !== 'miss') {
+            if (note.status === 'active') {
                 const dist = Math.hypot(note.x - x, note.y - y);
-                if (dist < 40) { // Если кликнули близко
+                if (dist < 40) { // Если попали в радиус ноты
                     note.status = 'hit';
                     this.score += 100;
                     this.combo++;
-                    return;
+                    this.hits++;
+                    this.maxCombo = Math.max(this.maxCombo, this.combo);
+
+                    // --- ДОБАВЛЯЕМ УСЛОВИЕ ПОБЕДЫ ---
+                    if (this.score >= 3000) {
+                        this.state = "WIN";
+                        console.log("Победа! Вы набрали 3000 очков.");
+                    }
+
+                    if (i === this.nextNoteIndex) {
+                        this.nextNoteIndex++;
+                    }
+                    return; // Выходим, так как попали
                 }
             }
         }
-        this.combo = 0; // Промах
+
+        // Если никуда не попали — промах
+        this.combo = 0;
+        this.misses++;
+        if (this.misses >= 10) {
+            this.state = "GAME_OVER";
+            console.log("Игра окончена! Слишком много промахов.");
+        }
     }
 
     //  метод для кнопки сценария
     addNote(x, y) {
         this.notes.push({ x: x, y: y, status: 'active', time: this.clock });
+    }
+
+    cleanupMissedNotes() {
+        if (this.state !== STATE.PLAYING) return;
+
+        // Проходим по всем нотам. Если нота висит дольше 3 секунд — это промах.
+        for (let i = this.notes.length - 1; i >= 0; i--) {
+            const note = this.notes[i];
+            if (note.status === 'active' && (this.clock - note.time) > 3000) {
+                note.status = 'miss';
+                this.misses++;
+                this.combo = 0;
+
+                if (this.misses >= 10) {
+                    this.state = "GAME_OVER";
+                    console.log("Игра окончена! Слишком много промахов.");
+                }
+            }
+        }
     }
 }

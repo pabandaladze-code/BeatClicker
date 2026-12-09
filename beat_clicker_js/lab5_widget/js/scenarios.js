@@ -12,10 +12,10 @@ export function createScenarios(widget) {
         },
         resetGame() {
             if (widget.engine) {
-                widget.engine.start();
-                widget.engine.score = 0;
-                widget.engine.combo = 0;
-                widget.engine.state = "PLAYING";
+                widget.engine.start(); // Сбрасывает очки
+                widget.engine.notes = []; // Очищает старые ноты
+                widget.engine.misses = 0; // Сбрасывает промахи
+                widget.spawnTimer = 0; // Сбрасывает таймер
                 console.log("Сценарий: Рестарт");
             }
         }
